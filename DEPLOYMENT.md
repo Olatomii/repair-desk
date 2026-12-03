@@ -52,6 +52,17 @@ steps. No paid database or backup plan is required. Free web
 services sleep after inactivity; account for the cold start in demos.
 See [Render's free-instance limitations](https://render.com/docs/free).
 
+## Public post-deploy check
+
+After Render reports a successful production deployment, run **Production smoke**
+in GitHub Actions or run `bash scripts/smoke-production.sh` from the repository.
+If the deployment integration publishes successful GitHub production
+`deployment_status` events, the workflow also starts automatically; if no such
+event is emitted, use the manual run. The health response and the landing page
+are checked with GET requests only, without credentials or test records. The
+script allows bounded retries for cold starts. It checks what is serving at the
+public URL, not which Git revision Render deployed.
+
 ## Regression suite
 
 CI starts an isolated PostgreSQL service, prepares its schema and seeds, then
