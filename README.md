@@ -2,7 +2,11 @@
 
 [![CI](https://github.com/Olatomii/repair-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/Olatomii/repair-desk/actions/workflows/ci.yml)
 
-**Live demo:** https://repair-desk-5jcz.onrender.com
+[**Try the live demo**](https://repair-desk-5jcz.onrender.com) · [**No-login case study**](https://olatomii-portfolio.pages.dev/projects/repair-desk#walkthrough) · [**Run locally**](#local-development) · [**See the tests**](e2e/authenticated-workflow.spec.ts)
+
+Start with one design question: **What happens if a customer tries to approve a quote from an old browser tab?** The browser submits the booking version it displayed, and the server rejects an out-of-date approval rather than approving a different amount. The [Playwright regression](e2e/authenticated-workflow.spec.ts#L97-L117) replaces a ₦12,500 quote with a ₦15,000 one, checks that the old approval gets a conflict, then approves the current quote through the UI.
+
+The free live app can take time to wake. The public case study does not require an account and includes a fallback walkthrough.
 
 Repair Desk is a full-stack, multi-city repair-service workflow platform for requesting repairs, assigning verified artisans, agreeing quotes before work begins, recording repair evidence, and confirming handover.
 
